@@ -1,0 +1,259 @@
+/* ════════════════════════════════════════
+   RECUPERAR.CSS – Recuperación de contraseña
+   ════════════════════════════════════════ */
+
+/* ── HEADER ── */
+.auth-header {
+  text-align: center;
+  margin-bottom: 28px;
+  position: relative;
+}
+
+/* ── STEPPER ── */
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 32px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+
+.step-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--card);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .3s;
+  z-index: 1;
+}
+
+.step.active .step-circle {
+  border-color: var(--blue-600);
+  background: var(--blue-600);
+  color: white;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, .15);
+}
+
+.step.done .step-circle {
+  border-color: #22c55e;
+  background: #22c55e;
+  color: white;
+}
+
+.step-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.step.active .step-label { color: var(--blue-600); }
+.step.done .step-label   { color: #22c55e; }
+
+.step-line {
+  flex: 1;
+  height: 2px;
+  background: var(--border);
+  margin: 0 4px;
+  margin-bottom: 22px;
+  transition: background .3s;
+  min-width: 32px;
+}
+
+.step-line.done { background: #22c55e; }
+
+/* ── PANELES ── */
+.step-panel        { display: none; }
+.step-panel.active { display: block; }
+
+/* ── BOTÓN VOLVER ── */
+.btn-back-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 0;
+  margin-bottom: 20px;
+  font-family: inherit;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  transition: color .15s;
+}
+.btn-back-step:hover { color: var(--text); }
+.btn-back-step svg   { width: 14px; height: 14px; }
+
+/* ── SELECT ESTILIZADO ── */
+.form-select-styled {
+  width: 100%;
+  padding: 14px 16px 14px 48px;
+  background: var(--gray-50);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+  transition: box-shadow .15s, border-color .15s;
+  font-family: inherit;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+html.dark .form-select-styled { background: rgba(30, 41, 59, .5); }
+.form-select-styled:focus {
+  border-color: var(--blue-600);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, .1);
+}
+
+.select-arrow {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-400);
+  pointer-events: none;
+  width: 16px;
+  height: 16px;
+}
+
+/* ── NOTICE ── */
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  font-size: 12px;
+  color: #1e40af;
+  line-height: 1.5;
+}
+html.dark .notice {
+  background: rgba(37, 99, 235, .1);
+  border-color: rgba(37, 99, 235, .3);
+  color: #93c5fd;
+}
+.notice svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 1px; }
+
+/* ── RESUMEN ── */
+.confirm-intro {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+.confirm-intro strong { color: var(--text); }
+
+.confirm-box {
+  background: var(--gray-50);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+html.dark .confirm-box { background: rgba(30, 41, 59, .3); }
+
+.confirm-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.confirm-row:last-child  { border-bottom: none; padding-bottom: 0; }
+.confirm-row:first-child { padding-top: 0; }
+
+.confirm-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.confirm-icon.blue   { background: #eff6ff; color: #2563eb; }
+.confirm-icon.purple { background: #f3e8ff; color: #7c3aed; }
+.confirm-icon.green  { background: #f0fdf4; color: #16a34a; }
+html.dark .confirm-icon.blue   { background: rgba(37, 99, 235, .15);  color: #93c5fd; }
+html.dark .confirm-icon.purple { background: rgba(168, 85, 247, .15); color: #c084fc; }
+html.dark .confirm-icon.green  { background: rgba(34, 197, 94, .15);  color: #4ade80; }
+.confirm-icon svg { width: 15px; height: 15px; }
+
+.confirm-key {
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--text-muted);
+}
+.confirm-val {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 1px;
+}
+
+/* ── BOTÓN GMAIL ── */
+.btn-gmail {
+  width: 100%;
+  padding: 16px;
+  background: #ea4335;
+  color: white;
+  border: none;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  cursor: pointer;
+  transition: background .15s, transform .15s, box-shadow .15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 10px 20px rgba(234, 67, 53, .25);
+  font-family: inherit;
+}
+.btn-gmail:hover  { background: #c5221f; box-shadow: 0 15px 25px rgba(234, 67, 53, .35); }
+.btn-gmail:active { transform: scale(.97); }
+
+/* ── LINK AL LOGIN ── */
+.login-link-row {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.login-link-row a {
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--blue-600);
+  text-decoration: none;
+  letter-spacing: .04em;
+}
+.login-link-row a:hover { text-decoration: underline; }

@@ -1,0 +1,24 @@
+/* events.css */
+.events-list { display:flex; flex-direction:column; gap:var(--s4) }
+.ev-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg); padding:var(--s5) var(--s6); box-shadow:var(--sh-sm); display:flex; align-items:center; gap:var(--s5); transition:all var(--t-f) }
+.ev-card:hover { box-shadow:var(--sh-md); transform:translateX(3px) }
+.ev-date { background:var(--surface-2); border:1.5px solid var(--border); border-radius:var(--r-md); padding:var(--s3) var(--s4); text-align:center; min-width:64px; flex-shrink:0 }
+.ev-day   { font-family:var(--font-d); font-size:1.75rem; font-weight:800; line-height:1 }
+.ev-month { font-size:.65rem; color:var(--text-m); text-transform:uppercase; letter-spacing:.05em }
+.ev-info  { flex:1 }
+.ev-title-row { display:flex; align-items:center; gap:var(--s2); margin-bottom:4px; flex-wrap:wrap }
+.ev-name  { font-weight:600; font-size:.95rem }
+.ev-meta  { display:flex; gap:var(--s4); font-size:.78rem; color:var(--text-m); flex-wrap:wrap }
+.ev-meta span { display:flex; align-items:center; gap:4px }
+.ev-prog  { display:flex; align-items:center; gap:var(--s3); margin-top:var(--s2) }
+.ev-prog .prog-bar { flex:1; max-width:180px }
+.ev-pct   { font-size:.72rem; color:var(--text-m) }
+.ev-actions { display:flex; gap:var(--s2); flex-shrink:0 }
+.ev-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--s4); margin-bottom:var(--s6) }
+.ev-stat-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg); padding:var(--s5); text-align:center; box-shadow:var(--sh-sm) }
+.es-val { font-family:var(--font-d); font-size:1.4rem; font-weight:800 }
+.es-lbl { font-size:.72rem; color:var(--text-m); margin-top:4px }
+@media(max-width:768px){
+  .ev-card { flex-direction:column; align-items:flex-start }
+  .ev-stats { grid-template-columns:repeat(2,1fr) }
+}

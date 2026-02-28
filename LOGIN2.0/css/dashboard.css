@@ -1,0 +1,83 @@
+/* ================================================================
+   dashboard.css — Overview / Dashboard Principal
+   ================================================================ */
+
+/* ── METRIC CARDS ── */
+.metrics-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--s5); margin-bottom:var(--s8) }
+.metric-card {
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg);
+  padding:var(--s6); box-shadow:var(--sh-sm); position:relative; overflow:hidden;
+  transition:all .25s var(--ease); cursor:default;
+}
+.metric-card:hover { transform:translateY(-2px); box-shadow:var(--sh-md) }
+.metric-card::before { content:''; position:absolute; top:0; left:0; width:3px; height:100%; border-radius:2px 0 0 2px }
+.mc-blue::before   { background:var(--accent) }
+.mc-green::before  { background:var(--success) }
+.mc-yellow::before { background:var(--warning) }
+.mc-purple::before { background:var(--info) }
+
+.metric-hdr { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:var(--s4) }
+.metric-icon { width:42px; height:42px; border-radius:var(--r-md); display:flex; align-items:center; justify-content:center; font-size:1.2rem }
+.mi-blue   { background:rgba(14,165,233,.12); color:var(--accent) }
+.mi-green  { background:rgba(16,185,129,.12); color:var(--success) }
+.mi-yellow { background:rgba(245,158,11,.12); color:var(--warning) }
+.mi-purple { background:rgba(99,102,241,.12); color:var(--info) }
+
+.metric-trend { display:flex; align-items:center; gap:3px; font-size:.75rem; font-weight:600; padding:2px 8px; border-radius:var(--r-f) }
+.trend-up   { color:var(--success); background:var(--success-bg) }
+.trend-down { color:var(--danger);  background:var(--danger-bg) }
+
+.metric-value { font-family:var(--font-d); font-size:2.2rem; font-weight:800; letter-spacing:-.03em; line-height:1; margin-bottom:var(--s2) }
+.metric-label { font-size:.875rem; color:var(--text-m) }
+
+.metric-prog { margin-top:var(--s4); height:3px; background:var(--border); border-radius:var(--r-f); overflow:hidden }
+.metric-prog-fill { height:100%; border-radius:var(--r-f); transition:width 1.2s var(--ease) }
+.mpf-blue   { background:var(--accent) }
+.mpf-green  { background:var(--success) }
+.mpf-yellow { background:var(--warning) }
+.mpf-purple { background:var(--info) }
+.metric-goal { font-size:.72rem; color:var(--text-m); margin-top:var(--s1) }
+
+/* ── CHARTS GRID ── */
+.charts-grid { display:grid; grid-template-columns:2fr 1fr; gap:var(--s5); margin-bottom:var(--s8) }
+.chart-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg); padding:var(--s6); box-shadow:var(--sh-sm) }
+.chart-hdr { display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--s6) }
+.chart-title { font-family:var(--font-d); font-size:1rem; font-weight:700 }
+.chart-sub   { font-size:.75rem; color:var(--text-m); margin-top:2px }
+.chart-legend-inline { display:flex; gap:var(--s4); font-size:.75rem; color:var(--text-m) }
+.legend-dot-inline { width:10px; height:10px; border-radius:2px; display:inline-block; margin-right:4px }
+
+/* Bar chart simulado */
+.bar-chart { display:flex; align-items:flex-end; gap:var(--s3); height:180px; padding:var(--s3) 0 }
+.bar-group { display:flex; flex-direction:column; align-items:center; gap:4px; flex:1 }
+.bar-cols  { display:flex; align-items:flex-end; gap:3px; height:150px }
+.bar { width:22px; border-radius:4px 4px 0 0; transition:opacity var(--t-f); cursor:pointer }
+.bar:hover { opacity:.75 }
+.bar-blue  { background:var(--accent) }
+.bar-light { background:rgba(14,165,233,.3) }
+.bar-lbl   { font-size:.7rem; color:var(--text-m); text-align:center }
+
+/* Donut chart */
+.donut-wrap { position:relative; width:140px; height:140px; margin:0 auto var(--s4) }
+.donut-svg  { transform:rotate(-90deg) }
+.donut-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center }
+.donut-val { font-family:var(--font-d); font-size:1.4rem; font-weight:800; line-height:1 }
+.donut-lbl { font-size:.72rem; color:var(--text-m) }
+.legend-list { display:flex; flex-direction:column; gap:var(--s3) }
+.legend-item { display:flex; align-items:center; justify-content:space-between; font-size:.875rem }
+.legend-dot  { width:8px; height:8px; border-radius:50%; flex-shrink:0 }
+.legend-name { color:var(--text-2); flex:1; margin-left:var(--s2) }
+.legend-pct  { font-weight:600; color:var(--text) }
+
+/* ── RECENT LEADS TABLE ── */
+.section-hdr { display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--s5) }
+.section-title { font-family:var(--font-d); font-size:1.1rem; font-weight:700 }
+
+/* ── RESPONSIVE ── */
+@media(max-width:1280px) {
+  .metrics-grid { grid-template-columns:repeat(2,1fr) }
+  .charts-grid  { grid-template-columns:1fr }
+}
+@media(max-width:640px) {
+  .metrics-grid { grid-template-columns:1fr }
+}

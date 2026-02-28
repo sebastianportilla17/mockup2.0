@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta http-equiv="Cache-Control" content="no-store"/>
+  <title>Reportes KPI — NexusCRM</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+  <link rel="stylesheet" href="../css/kpi.css"/>
+</head>
+<body>
+<div class="app-shell">
+  <div id="sb-overlay" class="sb-overlay"></div>
+  <aside id="sidebar" class="sidebar">
+    <div class="sb-logo"><div class="sb-logo-icon">🚀</div><div><div class="sb-logo-name">NexusCRM</div><span class="sb-logo-sub">Enterprise ERP</span></div></div>
+    <nav class="sb-nav">
+      <a href="dashboard.html" class="sb-item"><span class="sb-icon">📊</span>Dashboard</a>
+      <div class="sb-section">Comercial</div>
+      <a href="leads.html"     class="sb-item"><span class="sb-icon">🎯</span>Leads<span class="sb-badge">7</span></a>
+      <a href="pipeline.html"  class="sb-item"><span class="sb-icon">🔀</span>Embudo de Ventas</a>
+      <a href="clientes.html"  class="sb-item"><span class="sb-icon">👥</span>Clientes</a>
+      <div class="sb-section">Marketing</div>
+      <a href="campañas.html"  class="sb-item"><span class="sb-icon">📣</span>Campañas</a>
+      <a href="eventos.html"   class="sb-item"><span class="sb-icon">🗓️</span>Eventos</a>
+      <div class="sb-section">Análisis</div>
+      <a href="kpi.html"       class="sb-item active"><span class="sb-icon">📈</span>Reportes KPI</a>
+    </nav>
+    <div class="sb-user">
+      <div class="sb-avatar" data-user-avatar>AR</div>
+      <div><div class="sb-uname" data-user-name>Cargando...</div><div class="sb-urole" data-user-role></div></div>
+      <button id="btn-logout" class="sb-logout">🚪</button>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="app-header">
+      <button id="mob-menu-btn" class="mob-menu">☰</button>
+      <div class="hdr-bread"><span class="hdr-root">NexusCRM</span><span class="hdr-sep">/</span><span class="hdr-cur">Reportes KPI</span></div>
+      <div class="hdr-spacer"></div>
+      <div class="hdr-search">🔍 <span>Buscar...</span></div>
+      <div class="hdr-actions">
+        <div class="hdr-btn" onclick="Auth.showToast('Notificaciones','info')">🔔<span class="notif-dot"></span></div>
+        <div class="hdr-user"><div class="hdr-avatar" data-user-avatar>AR</div><span class="hdr-uname" data-user-name>Usuario</span></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="page-header flex items-center justify-between">
+        <div><h1 class="page-title">Reportes KPI</h1><p class="page-sub">Indicadores clave de performance · Vista ejecutiva</p></div>
+        <div class="flex gap-3">
+          <select class="form-control" style="width:auto;padding:8px 16px">
+            <option>Enero 2025</option><option>Q4 2024</option><option>Año 2024</option>
+          </select>
+          <button id="btn-export" class="btn btn-primary btn-sm">📥 Exportar Reporte</button>
+        </div>
+      </div>
+
+      <div id="kpi-grid" class="kpi-grid"></div>
+
+      <div class="table-section anim">
+        <div class="table-toolbar">
+          <span class="table-title">Rendimiento por Ejecutivo</span>
+          <span class="table-count">4</span>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr><th>Ejecutivo</th><th>Leads</th><th>Deals cerrados</th><th>Ingresos</th><th>Win Rate</th><th>Rendimiento</th></tr>
+            </thead>
+            <tbody id="reps-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<div id="toast-container" class="toast-container"></div>
+<script src="../js/oscuro.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/kpi.js"></script>
+<script src="../js/proteccion.js"></script>
+</body>
+</html>

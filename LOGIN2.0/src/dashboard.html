@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta http-equiv="Cache-Control" content="no-store"/>
+  <title>Dashboard — NexusCRM</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+</head>
+<body>
+<div class="app-shell">
+  <div id="sb-overlay" class="sb-overlay"></div>
+  <aside id="sidebar" class="sidebar">
+    <div class="sb-logo"><div class="sb-logo-icon">🚀</div><div><div class="sb-logo-name">NexusCRM</div><span class="sb-logo-sub">Enterprise ERP</span></div></div>
+    <nav class="sb-nav">
+      <a href="dashboard.html" class="sb-item active"><span class="sb-icon">📊</span>Dashboard</a>
+      <div class="sb-section">Comercial</div>
+      <a href="leads.html"     class="sb-item"><span class="sb-icon">🎯</span>Leads<span class="sb-badge">7</span></a>
+      <a href="pipeline.html"  class="sb-item"><span class="sb-icon">🔀</span>Embudo de Ventas</a>
+      <a href="clientes.html"  class="sb-item"><span class="sb-icon">👥</span>Clientes</a>
+      <div class="sb-section">Marketing</div>
+      <a href="campañas.html"  class="sb-item"><span class="sb-icon">📣</span>Campañas</a>
+      <a href="eventos.html"   class="sb-item"><span class="sb-icon">🗓️</span>Eventos</a>
+      <div class="sb-section">Análisis</div>
+      <a href="kpi.html"       class="sb-item"><span class="sb-icon">📈</span>Reportes KPI</a>
+    </nav>
+    <div class="sb-user">
+      <div class="sb-avatar" data-user-avatar>AR</div>
+      <div><div class="sb-uname" data-user-name>Cargando...</div><div class="sb-urole" data-user-role></div></div>
+      <button id="btn-logout" class="sb-logout" title="Cerrar sesión">🏠</button>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="app-header">
+      <button id="mob-menu-btn" class="mob-menu">☰</button>
+      <div class="hdr-bread"><span class="hdr-root">NexusCRM</span><span class="hdr-sep">/</span><span class="hdr-cur">Dashboard</span></div>
+      <div class="hdr-spacer"></div>
+      <div class="hdr-search">🔍 <span>Buscar... (⌘K)</span></div>
+      <div class="hdr-actions">
+        <div class="hdr-btn" onclick="Auth.showToast('3 notificaciones pendientes','info')">🔔<span class="notif-dot"></span></div>
+        <div class="hdr-btn" onclick="Auth.showToast('Configuración próximamente','info')">⚙️</div>
+        <div class="hdr-user">
+          <div class="hdr-avatar" data-user-avatar>AR</div>
+          <span class="hdr-uname" data-user-name>Usuario</span>
+          <span style="color:var(--text-m);font-size:.7rem">▾</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="page-header flex items-center justify-between">
+        <div>
+          <h1 class="page-title">Resumen Ejecutivo</h1>
+          <p class="page-sub">Métricas principales · Enero 2025</p>
+        </div>
+        <div class="flex gap-3">
+          <select class="form-control" style="width:auto;padding:8px 16px">
+            <option>Enero 2025</option><option>Diciembre 2024</option><option>Q4 2024</option>
+          </select>
+          <button class="btn btn-primary" onclick="Auth.showToast('Exportando reporte PDF...','info')">📥 Exportar</button>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card mc-blue anim">
+          <div class="metric-hdr"><div class="metric-icon mi-blue">🎯</div><span class="metric-trend trend-up">↑ 18.2%</span></div>
+          <div class="metric-value" id="m-leads">0</div>
+          <div class="metric-label">Leads del mes</div>
+          <div class="metric-prog"><div class="metric-prog-fill mpf-blue" style="width:0" data-w="74"></div></div>
+          <div class="metric-goal">74% de la meta (334 leads)</div>
+        </div>
+        <div class="metric-card mc-green anim anim-1">
+          <div class="metric-hdr"><div class="metric-icon mi-green">📊</div><span class="metric-trend trend-up">↑ 4.1%</span></div>
+          <div class="metric-value" id="m-conv">0</div>
+          <div class="metric-label">Tasa de conversión</div>
+          <div class="metric-prog"><div class="metric-prog-fill mpf-green" style="width:0" data-w="81"></div></div>
+          <div class="metric-goal">81% de la meta (40%)</div>
+        </div>
+        <div class="metric-card mc-yellow anim anim-2">
+          <div class="metric-hdr"><div class="metric-icon mi-yellow">💰</div><span class="metric-trend trend-up">↑ 22.7%</span></div>
+          <div class="metric-value" id="m-rev">$0</div>
+          <div class="metric-label">Ingresos proyectados</div>
+          <div class="metric-prog"><div class="metric-prog-fill mpf-yellow" style="width:0" data-w="74"></div></div>
+          <div class="metric-goal">74% de la meta ($200K)</div>
+        </div>
+        <div class="metric-card mc-purple anim anim-3">
+          <div class="metric-hdr"><div class="metric-icon mi-purple">📣</div><span class="metric-trend trend-down">↓ 1</span></div>
+          <div class="metric-value" id="m-camp">0</div>
+          <div class="metric-label">Campañas activas</div>
+          <div class="metric-prog"><div class="metric-prog-fill mpf-purple" style="width:0" data-w="80"></div></div>
+          <div class="metric-goal">80% de la meta (10)</div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card anim">
+          <div class="chart-hdr">
+            <div><div class="chart-title">Leads vs Conversiones</div><div class="chart-sub">Últimos 6 meses</div></div>
+            <div class="chart-legend-inline">
+              <span><span class="legend-dot-inline" style="background:var(--accent)"></span>Leads</span>
+              <span><span class="legend-dot-inline" style="background:rgba(14,165,233,.3)"></span>Convertidos</span>
+            </div>
+          </div>
+          <div id="bar-chart" class="bar-chart"></div>
+        </div>
+        <div class="chart-card anim anim-1">
+          <div class="chart-hdr"><div><div class="chart-title">Fuentes de Leads</div><div class="chart-sub">Distribución del mes</div></div></div>
+          <div class="donut-wrap"><svg id="donut-svg" class="donut-svg" width="140" height="140" viewBox="0 0 140 140"></svg><div class="donut-center"><div class="donut-val" id="donut-val">0</div><div class="donut-lbl">Leads</div></div></div>
+          <div class="legend-list" id="donut-legend"></div>
+        </div>
+      </div>
+
+      <div class="table-section anim anim-2">
+        <div class="table-toolbar">
+          <span class="table-title">Leads Recientes</span>
+          <span class="table-count">5</span>
+          <div class="toolbar-spacer"></div>
+          <a href="leads.html" class="btn btn-secondary btn-sm">Ver todos →</a>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead><tr><th>Lead</th><th>Empresa</th><th>Estado</th><th>Valor</th><th>Último contacto</th></tr></thead>
+            <tbody>
+              <tr><td><div class="t-avatar"><div class="avatar av-blue">CM</div><div><div class="t-name">Carlos Mendoza</div><div class="t-email">carlos.mendoza@techcorp.mx</div></div></div></td><td>TechCorp México</td><td><span class="badge b-hot">🔥 Caliente</span></td><td><strong style="color:var(--success)">$45,000</strong></td><td style="color:var(--text-m)">20 ene 2025</td></tr>
+              <tr><td><div class="t-avatar"><div class="avatar av-green">AM</div><div><div class="t-name">Ana Martínez</div><div class="t-email">ana.martinez@innovagroup.com</div></div></div></td><td>InnovaGroup</td><td><span class="badge b-warm">☀️ Tibio</span></td><td><strong style="color:var(--success)">$28,000</strong></td><td style="color:var(--text-m)">18 ene 2025</td></tr>
+              <tr><td><div class="t-avatar"><div class="avatar av-orange">LV</div><div><div class="t-name">Laura Vásquez</div><div class="t-email">lvasquez@retailmax.com</div></div></div></td><td>RetailMax</td><td><span class="badge b-hot">🔥 Caliente</span></td><td><strong style="color:var(--success)">$67,000</strong></td><td style="color:var(--text-m)">21 ene 2025</td></tr>
+              <tr><td><div class="t-avatar"><div class="avatar av-purple">FC</div><div><div class="t-name">Fernando Castro</div><div class="t-email">fcastro@fintech-mx.io</div></div></div></td><td>FinTech MX</td><td><span class="badge b-warm">☀️ Tibio</span></td><td><strong style="color:var(--success)">$89,000</strong></td><td style="color:var(--text-m)">19 ene 2025</td></tr>
+              <tr><td><div class="t-avatar"><div class="avatar av-teal">MT</div><div><div class="t-name">Miguel Torres</div><div class="t-email">mtorres@logistics-pro.mx</div></div></div></td><td>LogisticsPro</td><td><span class="badge b-hot">🔥 Caliente</span></td><td><strong style="color:var(--success)">$52,000</strong></td><td style="color:var(--text-m)">22 ene 2025</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<div id="toast-container" class="toast-container"></div>
+<script src="../js/oscuro.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/proteccion.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  Auth.initProtectedPage();
+
+  function counter(el, target, opts={}) {
+    const {prefix='',suffix='',dec=0,dur=1200} = opts;
+    const ease = t => 1 - Math.pow(1-t, 3);
+    const start = performance.now();
+    requestAnimationFrame(function tick(now) {
+      const p = Math.min((now-start)/dur, 1);
+      const v = target * ease(p);
+      el.textContent = prefix + v.toLocaleString('es-MX',{minimumFractionDigits:dec,maximumFractionDigits:dec}) + suffix;
+      if(p < 1) requestAnimationFrame(tick);
+    });
+  }
+
+  setTimeout(() => {
+    counter(document.getElementById('m-leads'), 247);
+    counter(document.getElementById('m-conv'),  32.4, {suffix:'%', dec:1});
+    counter(document.getElementById('m-rev'),   148500, {prefix:'$'});
+    counter(document.getElementById('m-camp'),  8);
+    document.querySelectorAll('.metric-prog-fill[data-w]').forEach(b => b.style.width = b.dataset.w + '%');
+  }, 200);
+
+  const barData = [
+    {m:'Ago',l:145,c:42},{m:'Sep',l:178,c:56},{m:'Oct',l:198,c:64},
+    {m:'Nov',l:212,c:71},{m:'Dic',l:235,c:78},{m:'Ene',l:247,c:80}
+  ];
+  const maxL = Math.max(...barData.map(d=>d.l));
+  const bc   = document.getElementById('bar-chart');
+  bc.innerHTML = barData.map(d => `
+    <div class="bar-group">
+      <div class="bar-cols">
+        <div class="bar bar-blue" style="height:0" data-h="${Math.round(d.l/maxL*140)}" title="${d.m}: ${d.l} leads"></div>
+        <div class="bar bar-light" style="height:0" data-h="${Math.round(d.c/maxL*140)}" title="${d.m}: ${d.c} conv."></div>
+      </div>
+      <div class="bar-lbl">${d.m}</div>
+    </div>`).join('');
+  setTimeout(() => {
+    bc.querySelectorAll('.bar[data-h]').forEach(b => {
+      b.style.transition = 'height .8s cubic-bezier(.16,1,.3,1)';
+      b.style.height = b.dataset.h + 'px';
+    });
+  }, 400);
+
+  const sources = [
+    {name:'LinkedIn',   count:89, color:'#0EA5E9', pct:36},
+    {name:'Google Ads', count:67, color:'#6366F1', pct:27},
+    {name:'Email',      count:48, color:'#10B981', pct:19},
+    {name:'Referidos',  count:28, color:'#F59E0B', pct:11},
+    {name:'Otros',      count:15, color:'#94A3B8', pct:6 }
+  ];
+  const total = sources.reduce((s,d) => s+d.count, 0);
+  document.getElementById('donut-val').textContent = total;
+  const svg = document.getElementById('donut-svg');
+  const R=60, cx=70, cy=70, sw=22, circ=2*Math.PI*R;
+  const bg = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  Object.entries({cx,cy,r:R,fill:'none',stroke:'#E2E6EF','stroke-width':sw}).forEach(([k,v])=>bg.setAttribute(k,v));
+  svg.appendChild(bg);
+  let offset=0;
+  sources.forEach(s => {
+    const dash=(s.count/total)*circ, gap=circ-dash;
+    const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    Object.entries({cx,cy,r:R,fill:'none',stroke:s.color,'stroke-width':sw,'stroke-dasharray':`${dash} ${gap}`,'stroke-dashoffset':-offset,'stroke-linecap':'round'}).forEach(([k,v])=>c.setAttribute(k,v));
+    svg.appendChild(c); offset+=dash;
+  });
+  document.getElementById('donut-legend').innerHTML = sources.map(s=>`
+    <div class="legend-item">
+      <div class="legend-dot" style="background:${s.color}"></div>
+      <span class="legend-name">${s.name}</span>
+      <span class="legend-pct">${s.pct}%</span>
+    </div>`).join('');
+});
+</script>
+</body>
+</html>

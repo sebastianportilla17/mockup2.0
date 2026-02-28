@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GDC – Recuperar Contraseña</title>
+  <link rel="stylesheet" href="../css/login.css" />
+  <link rel="stylesheet" href="../css/recuperar.css" />
+</head>
+<body>
+
+  <div class="dark-toggle-fixed">
+    <button class="icon-btn" onclick="toggleDark()">
+      <svg id="dark-icon-login" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+    </button>
+  </div>
+
+  <div class="login-wrapper">
+    <div class="auth-card">
+      <div class="auth-blob t"></div>
+      <div class="auth-blob b"></div>
+
+      <!-- HEADER -->
+      <div class="auth-header">
+        <div class="auth-logo-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            <circle cx="12" cy="16" r="1" fill="currentColor"/>
+          </svg>
+        </div>
+        <h2 class="auth-title">RECUPERAR ACCESO</h2>
+        <div class="auth-subtitle"><span class="auth-badge">GESTIÓN DOCUMENTAL</span></div>
+      </div>
+
+      <!-- STEPPER -->
+      <div class="stepper">
+        <div class="step active" id="dot-1">
+          <div class="step-circle" id="circle-1">1</div>
+          <div class="step-label">Empresa</div>
+        </div>
+        <div class="step-line" id="line-1"></div>
+        <div class="step" id="dot-2">
+          <div class="step-circle" id="circle-2">2</div>
+          <div class="step-label">Usuario</div>
+        </div>
+        <div class="step-line" id="line-2"></div>
+        <div class="step" id="dot-3">
+          <div class="step-circle" id="circle-3">3</div>
+          <div class="step-label">Módulo</div>
+        </div>
+        <div class="step-line" id="line-3"></div>
+        <div class="step" id="dot-4">
+          <div class="step-circle" id="circle-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="step-label">Enviar</div>
+        </div>
+      </div>
+
+      <!-- PASO 1: EMPRESA -->
+      <div class="step-panel active" id="panel-1">
+        <div class="notice">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12.01" y2="8"/><line x1="12" y1="12" x2="12" y2="16"/></svg>
+          Completa los datos para que el administrador pueda identificar tu cuenta y restablecer el acceso.
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="empresa-input">Nombre de la Empresa</label>
+          <div class="input-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <input id="empresa-input" class="form-input" type="text" placeholder="Ej: Empresa S.A.S" autocomplete="organization" />
+          </div>
+          <span id="empresa-error" class="field-error"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="nit-input">NIT o Identificación</label>
+          <div class="input-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            <input id="nit-input" class="form-input" type="text" placeholder="Ej: 900123456-7" />
+          </div>
+          <span id="nit-error" class="field-error"></span>
+        </div>
+        <button type="button" class="btn-primary" onclick="goStep(2)">
+          Continuar
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <!-- PASO 2: USUARIO -->
+      <div class="step-panel" id="panel-2">
+        <button class="btn-back-step" onclick="goStep(1)">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Volver
+        </button>
+        <div class="form-group">
+          <label class="form-label" for="usuario-input">Nombre de Usuario</label>
+          <div class="input-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input id="usuario-input" class="form-input" type="text" placeholder="Ej: cmartinez" autocomplete="username" />
+          </div>
+          <span id="usuario-error" class="field-error"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="correo-input">Correo Electrónico Registrado</label>
+          <div class="input-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <input id="correo-input" class="form-input" type="email" placeholder="usuario@empresa.com" autocomplete="email" />
+          </div>
+          <span id="correo-error" class="field-error"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cedula-input">Cédula o ID del Usuario</label>
+          <div class="input-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+            <input id="cedula-input" class="form-input" type="text" placeholder="Ej: 10234567" />
+          </div>
+          <span id="cedula-error" class="field-error"></span>
+        </div>
+        <button type="button" class="btn-primary" onclick="goStep(3)">
+          Continuar
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <!-- PASO 3: MÓDULO -->
+      <div class="step-panel" id="panel-3">
+        <button class="btn-back-step" onclick="goStep(2)">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Volver
+        </button>
+        <div class="form-group">
+          <label class="form-label" for="modulo-select">Módulo al que pertenece</label>
+          <div class="input-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <select id="modulo-select" class="form-select-styled">
+              <option value="">— Seleccionar módulo —</option>
+              <option value="Gestión Documental y Calidad">Gestión Documental y Calidad</option>
+              <option value="Gestión Humana y Nómina">Gestión Humana y Nómina</option>
+              <option value="Contabilidad">Contabilidad</option>
+              <option value="Tesorería y Cuentas por Pagar">Tesorería y Cuentas por Pagar</option>
+              <option value="Compras y Proveedores">Compras y Proveedores</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Facturación y Cartera">Facturación y Cartera</option>
+              <option value="Seguridad y Salud en el Trabajo">Seguridad y Salud en el Trabajo</option>
+              <option value="Financiera">Financiera</option>
+            </select>
+            <svg class="select-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <span id="modulo-error" class="field-error"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="motivo-select">Motivo de la solicitud</label>
+          <div class="input-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <select id="motivo-select" class="form-select-styled">
+              <option value="">— Seleccionar motivo —</option>
+              <option value="Olvidé mi contraseña">Olvidé mi contraseña</option>
+              <option value="Cuenta bloqueada por intentos fallidos">Cuenta bloqueada por intentos fallidos</option>
+              <option value="No recuerdo mi usuario ni contraseña">No recuerdo mi usuario ni contraseña</option>
+              <option value="Cambio de contraseña por seguridad">Cambio de contraseña por seguridad</option>
+              <option value="Primer acceso al sistema">Primer acceso al sistema</option>
+            </select>
+            <svg class="select-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <span id="motivo-error" class="field-error"></span>
+        </div>
+        <button type="button" class="btn-primary" onclick="goStep(4)">
+          Revisar y Enviar
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <!-- PASO 4: CONFIRMACIÓN -->
+      <div class="step-panel" id="panel-4">
+        <button class="btn-back-step" onclick="goStep(3)">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Volver
+        </button>
+        <p class="confirm-intro">Verifica que los datos sean correctos. Al presionar <strong>Enviar por Gmail</strong> se abrirá tu correo con el mensaje listo para el administrador.</p>
+        <div class="confirm-box">
+          <div class="confirm-row">
+            <div class="confirm-icon blue">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <div><div class="confirm-key">Empresa</div><div class="confirm-val" id="conf-empresa">—</div></div>
+          </div>
+          <div class="confirm-row">
+            <div class="confirm-icon blue">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <div><div class="confirm-key">NIT / ID</div><div class="confirm-val" id="conf-nit">—</div></div>
+          </div>
+          <div class="confirm-row">
+            <div class="confirm-icon purple">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div><div class="confirm-key">Usuario</div><div class="confirm-val" id="conf-usuario">—</div></div>
+          </div>
+          <div class="confirm-row">
+            <div class="confirm-icon purple">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div><div class="confirm-key">Correo</div><div class="confirm-val" id="conf-correo">—</div></div>
+          </div>
+          <div class="confirm-row">
+            <div class="confirm-icon purple">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+            </div>
+            <div><div class="confirm-key">Cédula / ID</div><div class="confirm-val" id="conf-cedula">—</div></div>
+          </div>
+          <div class="confirm-row">
+            <div class="confirm-icon green">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </div>
+            <div><div class="confirm-key">Módulo</div><div class="confirm-val" id="conf-modulo">—</div></div>
+          </div>
+          <div class="confirm-row">
+            <div class="confirm-icon green">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div><div class="confirm-key">Motivo</div><div class="confirm-val" id="conf-motivo">—</div></div>
+          </div>
+        </div>
+        <button type="button" class="btn-gmail" onclick="enviarGmail()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white">
+            <path d="M20 4H4C2.9 4 2 4.9 2 6v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 2-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/>
+          </svg>
+          Enviar por Gmail
+        </button>
+      </div>
+
+      <div class="login-link-row">
+        ¿Ya recordaste tu contraseña? &nbsp;<a href="../index.html">Iniciar Sesión</a>
+      </div>
+
+    </div>
+    <p class="copyright">© 2026 ADSO – Sistema de Gestión Documental y Calidad</p>
+  </div>
+  <script src="../js/oscuro.js"></script>
+  <script src="../js/recuperar.js"></script>
+  <script src="../js/proteccion.js"></script>
+</body>
+</html>

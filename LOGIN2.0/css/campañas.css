@@ -1,0 +1,19 @@
+/* campaigns.css */
+.camps-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:var(--s5) }
+.camp-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg); padding:var(--s6); box-shadow:var(--sh-sm); transition:all .25s var(--ease) }
+.camp-card:hover { transform:translateY(-3px); box-shadow:var(--sh-md) }
+.camp-top { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:var(--s4) }
+.camp-icon { width:46px; height:46px; border-radius:var(--r-md); display:flex; align-items:center; justify-content:center; font-size:1.4rem }
+.camp-name { font-family:var(--font-d); font-size:1rem; font-weight:700; margin-bottom:4px }
+.camp-channel { font-size:.78rem; color:var(--text-m) }
+.camp-metrics { display:grid; grid-template-columns:1fr 1fr 1fr; gap:var(--s3); padding:var(--s4) 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); margin:var(--s4) 0 }
+.cm-val { font-family:var(--font-d); font-size:1.2rem; font-weight:800; line-height:1 }
+.cm-lbl { font-size:.72rem; color:var(--text-m); margin-top:3px }
+.roi-pos { color:var(--success); font-weight:700 }
+.roi-neg { color:var(--danger);  font-weight:700 }
+.camp-foot { display:flex; align-items:center; justify-content:space-between; margin-top:var(--s3) }
+.camp-dates { font-size:.75rem; color:var(--text-m) }
+.camp-prog-lbl { display:flex; justify-content:space-between; font-size:.75rem; color:var(--text-m); margin-bottom:4px }
+.summary-bar { display:flex; gap:var(--s8); flex-wrap:wrap; padding:var(--s5) var(--s6) }
+.sum-item-val { font-family:var(--font-d); font-size:1.4rem; font-weight:800; line-height:1 }
+.sum-item-lbl { font-size:.75rem; color:var(--text-m); margin-top:3px }
